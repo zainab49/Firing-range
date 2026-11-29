@@ -1,0 +1,11 @@
+* text=auto
+# Unreal and art assets are binary: never diff or convert line endings
+*.uasset binary
+*.umap   binary
+*.fbx    binary
+*.blend  binary
+*.wav    binary
+*.psd    binary
+*.png    binary
+*.jpg    binary
+*.zip    binary

@@ -1,0 +1,21 @@
+# Unreal-generated / local data
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+/Build/Windows/
+.vs/
+.idea/
+*.sln
+*.suo
+*.VC.db
+*.VC.opendb
+*.opensdf
+*.sdf
+
+# Plugin build outputs: only ignore if reproducible from available source
+Plugins/**/Intermediate/
+
+# Python bytecode from editor scripts
+__pycache__/
+*.pyc
