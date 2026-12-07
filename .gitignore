@@ -19,3 +19,6 @@ Plugins/**/Intermediate/
 # Python bytecode from editor scripts
 __pycache__/
 *.pyc
+
+# Packaged game zip: attached to GitHub Releases, not committed
+/Release/
