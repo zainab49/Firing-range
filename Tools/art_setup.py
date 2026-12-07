@@ -336,6 +336,13 @@ def import_all():
     return make_surface_material(), make_surface_uv_material()
 
 
+def load_textures():
+    """TEX from an earlier import (MODE=env), plus the existing surface materials."""
+    for s in TEXTURE_SETS:
+        TEX[s] = {k: unreal.load_asset("%s/Textures/%s/T_%s_%s" % (ART, s, s, k)) for k in ("D", "N", "ARM")}
+    return unreal.load_asset(MAT_DIR + "/M_FR_Surface"), unreal.load_asset(MAT_DIR + "/M_FR_SurfaceUV")
+
+
 def load_meshes():
     """MESHES from an earlier import (MODE=maps)."""
     for m in MODELS:

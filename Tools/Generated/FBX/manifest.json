@@ -1,0 +1,372 @@
+{
+ "SM_FR_AmmoCan": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "OliveDrab",
+   "Metal"
+  ],
+  "tris": 572
+ },
+ "SM_FR_BackstopPanel": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "PaintedSteel",
+   "Wood",
+   "WoodSplinter",
+   "BulletHole"
+  ],
+  "tris": 1826
+ },
+ "SM_FR_BaffleSupport": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "Concrete",
+   "PaintedSteel",
+   "Metal"
+  ],
+  "tris": 400
+ },
+ "SM_FR_BoothGlass": {
+  "collision": "box",
+  "nanite": false,
+  "slots": [
+   "Glass"
+  ],
+  "tris": 88
+ },
+ "SM_FR_BoothPartition": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "PaintedSteel",
+   "Metal",
+   "Acoustic",
+   "Black"
+  ],
+  "tris": 996
+ },
+ "SM_FR_BrassScatter": {
+  "collision": "none",
+  "nanite": true,
+  "slots": [
+   "BrassCasing",
+   "ShellRed"
+  ],
+  "tris": 7498
+ },
+ "SM_FR_BrassScatterSmall": {
+  "collision": "none",
+  "nanite": true,
+  "slots": [
+   "BrassCasing"
+  ],
+  "tris": 2100
+ },
+ "SM_FR_Column": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "Concrete",
+   "PaintedSteel",
+   "Metal"
+  ],
+  "tris": 400
+ },
+ "SM_FR_Earmuffs": {
+  "collision": "none",
+  "nanite": true,
+  "slots": [
+   "OliveDrab",
+   "Black"
+  ],
+  "tris": 396
+ },
+ "SM_FR_Fascia": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "PaintedSteel",
+   "Black",
+   "Yellow"
+  ],
+  "tris": 641
+ },
+ "SM_FR_FireExtinguisher": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "SafetyRed",
+   "Metal",
+   "Black",
+   "White"
+  ],
+  "tris": 500
+ },
+ "SM_FR_FirstAidCabinet": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "FirstAidGreen",
+   "White",
+   "Metal"
+  ],
+  "tris": 112
+ },
+ "SM_FR_FloodlightPole": {
+  "collision": "complex",
+  "nanite": true,
+  "slots": [
+   "Concrete",
+   "Metal",
+   "PaintedSteel",
+   "LampOff",
+   "Black"
+  ],
+  "tris": 752
+ },
+ "SM_FR_ImpactsConcrete": {
+  "collision": "none",
+  "nanite": false,
+  "slots": [
+   "ConcreteChip",
+   "Scorch",
+   "BulletHole"
+  ],
+  "tris": 680
+ },
+ "SM_FR_JerseyBarrier": {
+  "collision": "complex",
+  "nanite": true,
+  "slots": [
+   "Concrete",
+   "Black",
+   "Yellow"
+  ],
+  "tris": 43
+ },
+ "SM_FR_LightFixture": {
+  "collision": "none",
+  "nanite": true,
+  "slots": [
+   "White",
+   "LightPanel",
+   "Black",
+   "Metal"
+  ],
+  "tris": 540
+ },
+ "SM_FR_OverheadBaffle": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "Concrete",
+   "Wood",
+   "Metal",
+   "WoodSplinter",
+   "BulletHole"
+  ],
+  "tris": 1188
+ },
+ "SM_FR_Rafter": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "PaintedSteel",
+   "Metal"
+  ],
+  "tris": 656
+ },
+ "SM_FR_RailStop": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "Metal",
+   "PaintedSteel",
+   "Black",
+   "Yellow",
+   "Rubber"
+  ],
+  "tris": 303
+ },
+ "SM_FR_RailTrack": {
+  "collision": "none",
+  "nanite": true,
+  "slots": [
+   "Wood",
+   "Metal",
+   "Concrete"
+  ],
+  "tris": 1936
+ },
+ "SM_FR_RangeBeacon": {
+  "collision": "none",
+  "nanite": true,
+  "slots": [
+   "PaintedSteel",
+   "BeaconGreen",
+   "Black",
+   "BeaconRed"
+  ],
+  "tris": 348
+ },
+ "SM_FR_RoofDeck": {
+  "collision": "complex",
+  "nanite": true,
+  "slots": [
+   "Roof"
+  ],
+  "tris": 624
+ },
+ "SM_FR_RubberMat": {
+  "collision": "none",
+  "nanite": true,
+  "slots": [
+   "Rubber"
+  ],
+  "tris": 356
+ },
+ "SM_FR_SITArmor": {
+  "collision": "complex",
+  "nanite": true,
+  "slots": [
+   "OliveDrab",
+   "PaintedSteel",
+   "Sand",
+   "LeadSplash",
+   "SteelBright"
+  ],
+  "tris": 382
+ },
+ "SM_FR_Sandbags": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "Sandbag"
+  ],
+  "tris": 3384
+ },
+ "SM_FR_ShootingBench": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "PaintedSteel",
+   "Metal",
+   "Wood",
+   "Rubber",
+   "Screen",
+   "SafetyRed",
+   "BeaconGreen",
+   "Black"
+  ],
+  "tris": 972
+ },
+ "SM_FR_SignPanel": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "SignFace",
+   "Metal"
+  ],
+  "tris": 280
+ },
+ "SM_FR_SignStand": {
+  "collision": "complex",
+  "nanite": true,
+  "slots": [
+   "PaintedSteel",
+   "Metal",
+   "SignFace"
+  ],
+  "tris": 232
+ },
+ "SM_FR_TWall": {
+  "collision": "complex",
+  "nanite": true,
+  "slots": [
+   "Concrete",
+   "Metal",
+   "Scorch"
+  ],
+  "tris": 404
+ },
+ "SM_FR_TargetMotor": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "OliveDrab",
+   "Black",
+   "BeaconGreen",
+   "LeadSplash",
+   "SteelBright"
+  ],
+  "tris": 506
+ },
+ "SM_FR_TargetStand": {
+  "collision": "complex",
+  "nanite": true,
+  "slots": [
+   "PaintedSteel",
+   "Wood",
+   "TargetPaper",
+   "TargetZone",
+   "BulletHole"
+  ],
+  "tris": 630
+ },
+ "SM_FR_WallModule_313": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "WallPaint",
+   "ConcreteDark",
+   "PaintedSteel",
+   "Acoustic",
+   "Metal"
+  ],
+  "tris": 1126
+ },
+ "SM_FR_WallModule_350": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "WallPaint",
+   "ConcreteDark",
+   "PaintedSteel",
+   "Acoustic",
+   "Metal"
+  ],
+  "tris": 1126
+ },
+ "SM_FR_WeaponLocker": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "PaintedSteel",
+   "Black",
+   "Metal",
+   "SignFace"
+  ],
+  "tris": 892
+ },
+ "SM_FR_Workbench": {
+  "collision": "box",
+  "nanite": true,
+  "slots": [
+   "PaintedSteel",
+   "Wood",
+   "Plywood",
+   "Metal",
+   "Black",
+   "SafetyRed",
+   "Yellow",
+   "SignFace",
+   "Rubber",
+   "White",
+   "Sandbag"
+  ],
+  "tris": 1644
+ }
+}

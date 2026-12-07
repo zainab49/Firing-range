@@ -23,6 +23,7 @@ import unreal
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import art_setup  # noqa: E402
+import env_setup  # noqa: E402
 
 ROOT = "/Game/FiringRange"
 AUDIO_DIR = ROOT + "/Audio"
@@ -262,15 +263,38 @@ PALETTE = {
     "Plywood": ((0.45, 0.32, 0.18), 0.8, 0.0, 0.0),
     "Metal": ((0.22, 0.23, 0.25), 0.4, 0.85, 0.0),
     "Roof": ((0.08, 0.09, 0.1), 0.6, 0.5, 0.0),
-    "Yellow": ((0.4, 0.08, 0.75), 0.6, 0.0, 0.25),  # trim colour (purple theme)
+    "Yellow": ((0.72, 0.5, 0.02), 0.55, 0.0, 0.0),  # safety yellow paint
     "Black": ((0.02, 0.02, 0.02), 0.8, 0.0, 0.0),
     "Red": ((0.6, 0.03, 0.02), 0.6, 0.0, 0.0),
     "White": ((0.75, 0.75, 0.72), 0.7, 0.0, 0.0),
     "Olive": ((0.1, 0.12, 0.05), 0.85, 0.0, 0.0),
     "Sandbag": ((0.36, 0.3, 0.19), 1.0, 0.0, 0.0),
-    "LightPanel": ((1.0, 0.92, 0.8), 0.5, 0.0, 12.0),
-    "GlowOrange": ((1.0, 0.45, 0.05), 0.5, 0.0, 6.0),
-    "Marker": ((0.85, 0.85, 0.8), 0.9, 0.0, 0.3),
+    "LightPanel": ((1.0, 0.95, 0.88), 0.5, 0.0, 10.0),
+    "GlowOrange": ((1.0, 0.5, 0.1), 0.5, 0.0, 1.5),
+    "Marker": ((0.7, 0.7, 0.66), 0.9, 0.0, 0.0),
+    # Environment (Blender meshes, see Tools/blender/build_range_assets.py)
+    "WallPaint": ((0.6, 0.6, 0.58), 0.8, 0.0, 0.0),
+    "PaintedSteel": ((0.2, 0.21, 0.21), 0.7, 0.0, 0.0),
+    "OliveDrab": ((0.12, 0.13, 0.07), 0.8, 0.0, 0.0),
+    "Rubber": ((0.045, 0.045, 0.047), 0.95, 0.0, 0.0),
+    "Acoustic": ((0.11, 0.115, 0.12), 1.0, 0.0, 0.0),
+    "Glass": ((0.55, 0.62, 0.6), 0.04, 0.0, 0.0),
+    "SafetyRed": ((0.45, 0.02, 0.015), 0.55, 0.0, 0.0),
+    "BrassCasing": ((0.55, 0.38, 0.1), 0.35, 1.0, 0.0),
+    "TargetPaper": ((0.4, 0.3, 0.17), 0.95, 0.0, 0.0),
+    "TargetZone": ((0.3, 0.22, 0.12), 0.95, 0.0, 0.0),
+    "Screen": ((0.1, 0.5, 0.3), 0.2, 0.0, 1.5),
+    "BeaconRed": ((1.0, 0.08, 0.03), 0.3, 0.0, 5.0),
+    "BeaconGreen": ((0.02, 0.08, 0.03), 0.3, 0.0, 0.0),   # unlit lamp: the range is hot
+    "LampOff": ((0.7, 0.72, 0.75), 0.15, 0.0, 0.15),
+    "SignFace": ((0.78, 0.78, 0.76), 0.6, 0.0, 0.0),
+    "SignYellow": ((0.75, 0.55, 0.03), 0.6, 0.0, 0.0),
+    "SignRed": ((0.5, 0.03, 0.02), 0.6, 0.0, 0.0),
+    "FirstAidGreen": ((0.02, 0.3, 0.08), 0.5, 0.0, 0.0),
+    "ConcreteChip": ((0.5, 0.48, 0.44), 1.0, 0.0, 0.0),
+    "LeadSplash": ((0.3, 0.3, 0.31), 0.45, 0.7, 0.0),
+    "SteelBright": ((0.6, 0.6, 0.62), 0.3, 1.0, 0.0),
+    "WoodSplinter": ((0.55, 0.42, 0.27), 0.9, 0.0, 0.0),
     # Weapons
     "GunMetal": ((0.035, 0.037, 0.04), 0.3, 0.85, 0.0),
     "Polymer": ((0.015, 0.015, 0.016), 0.8, 0.0, 0.0),
@@ -290,30 +314,38 @@ PALETTE = {
     "Spark": ((1.0, 0.7, 0.3), 1.0, 0.0, 60.0),
     "BulletHole": ((0.01, 0.01, 0.01), 1.0, 0.0, 0.0),
     "Scorch": ((0.08, 0.07, 0.06), 1.0, 0.0, 0.0),
-    # Targets (purple theme; bullseye and head contrast so hit zones stay readable)
-    "TargetBody": ((0.3, 0.05, 0.55), 0.8, 0.0, 0.0),
-    "TargetMoving": ((0.55, 0.2, 0.85), 0.8, 0.0, 0.0),
-    "TargetCenter": ((0.9, 0.88, 0.85), 0.7, 0.0, 0.0),
-    "TargetHead": ((1.0, 0.72, 0.05), 0.7, 0.0, 0.0),
-    "TargetFlash": ((1.0, 0.15, 0.1), 0.6, 0.0, 3.0),
-    "TargetCart": ((0.25, 0.06, 0.45), 0.5, 0.0, 0.3),
-    # Pickups
-    "GlowGreen": ((0.2, 1.0, 0.3), 0.5, 0.0, 3.0),
-    "GlowRed": ((0.6, 0.08, 0.05), 0.5, 0.0, 1.0),
+    # Targets: cardboard silhouettes (moving ones olive drab, like military pop-ups), off-white scoring centre and a
+    # lighter head plate so the hit zones stay readable without glowing colours.
+    "TargetBody": ((0.4, 0.29, 0.16), 0.95, 0.0, 0.0),
+    "TargetMoving": ((0.12, 0.14, 0.065), 0.9, 0.0, 0.0),
+    "TargetCenter": ((0.62, 0.59, 0.52), 0.95, 0.0, 0.0),
+    "TargetHead": ((0.55, 0.43, 0.26), 0.95, 0.0, 0.0),
+    "TargetFlash": ((0.8, 0.1, 0.05), 0.6, 0.0, 1.5),
+    "TargetCart": ((0.05, 0.05, 0.05), 0.5, 0.6, 0.0),
+    # Pickups (subtle status lights, not neon)
+    "GlowGreen": ((0.15, 0.6, 0.2), 0.5, 0.0, 1.2),
+    "GlowRed": ((0.6, 0.08, 0.05), 0.5, 0.0, 0.6),
 }
 
 # Palette entries that use Poly Haven textures instead of a flat colour.
-# name: (texture set, "world" (TileSize cm) or "uv" (Tiling), scale, tint, roughness scale, metallic min, normal strength)
+# name: (texture set, mode, scale, tint, roughness scale, metallic min, normal strength[, extra scalar params])
+#   mode "world": M_FR_Surface (TileSize cm), "grime": M_FR_SurfaceGrime (world-aligned + tonal variation + floor
+#   grime on vertical faces), "uv": M_FR_SurfaceUV (Tiling).
 TEXTURED = {
     "Sand": ("gravelly_sand", "world", 250.0, (1.0, 0.97, 0.9), 1.0, 0.0, 1.0),
     "Berm": ("dry_ground_01", "world", 400.0, (0.95, 0.82, 0.65), 1.0, 0.0, 1.0),
-    "Concrete": ("concrete_floor_worn_001", "world", 250.0, (1.0, 1.0, 1.0), 1.0, 0.0, 1.0),
-    "ConcreteDark": ("concrete_wall_003", "world", 300.0, (0.6, 0.6, 0.62), 1.0, 0.0, 1.0),
-    "Wood": ("wood_table_worn", "world", 150.0, (1.0, 1.0, 1.0), 1.0, 0.0, 1.0),
+    "Concrete": ("concrete_floor_worn_001", "grime", 250.0, (0.95, 0.95, 0.93), 1.0, 0.0, 1.0),
+    "ConcreteDark": ("concrete_wall_003", "grime", 300.0, (0.55, 0.55, 0.56), 1.0, 0.0, 1.0),
+    "Wood": ("wood_table_worn", "grime", 150.0, (0.9, 0.88, 0.85), 1.0, 0.0, 1.0, {"GrimeStrength": 0.35}),
     "Plywood": ("plywood", "world", 200.0, (1.0, 1.0, 1.0), 1.0, 0.0, 1.0),
-    "Metal": ("metal_plate", "world", 120.0, (0.75, 0.75, 0.78), 1.0, 0.0, 1.0),
+    "Metal": ("metal_plate", "grime", 120.0, (0.7, 0.7, 0.72), 1.0, 0.0, 0.7, {"GrimeStrength": 0.35}),
     "Roof": ("corrugated_iron", "world", 150.0, (0.55, 0.55, 0.58), 1.0, 0.0, 1.0),
     "Sandbag": ("hessian_230", "world", 60.0, (0.95, 0.85, 0.65), 1.0, 0.0, 1.0),
+    "WallPaint": ("concrete_wall_003", "grime", 300.0, (0.66, 0.66, 0.63), 0.9, 0.0, 0.5, {"GrimeStrength": 0.45}),
+    "PaintedSteel": ("concrete_floor_worn_001", "grime", 140.0, (0.2, 0.215, 0.21), 0.8, 0.0, 0.25, {"MacroMin": 0.88}),
+    "OliveDrab": ("concrete_floor_worn_001", "grime", 90.0, (0.12, 0.13, 0.07), 0.95, 0.0, 0.25, {"MacroMin": 0.85}),
+    "Rubber": ("concrete_floor_worn_001", "world", 90.0, (0.045, 0.045, 0.047), 1.2, 0.0, 1.0),
+    "Acoustic": ("hessian_230", "world", 35.0, (0.11, 0.115, 0.12), 1.0, 0.0, 1.0),
     # Weapons (UV-mapped: the viewmodel moves, so world-aligned textures would swim)
     # Worn concrete as a subtle wear/grime pattern on dark metal (the tread-plate texture is too busy on small parts).
     "GunMetal": ("concrete_floor_worn_001", "uv", 0.5, (0.1, 0.1, 0.11), 0.7, 0.9, 0.25),
@@ -335,23 +367,46 @@ def _new_instance(name, parent):
     return mi
 
 
-def make_palette(base, surface, surface_uv):
+GLASS = {"Glass": {"Roughness": 0.04, "OpacityMin": 0.08, "OpacityEdge": 0.4}}
+
+
+def _instance(name, parent, in_place):
+    """New instance, or (in_place) the existing one re-parented: Blueprints keep referencing the same asset."""
+    path = MAT_DIR + "/MI_FR_" + name
+    if in_place and eal.does_asset_exist(path):
+        mi = unreal.load_asset(path)
+        if mi.get_editor_property("parent") != parent:
+            mel.set_material_instance_parent(mi, parent)
+        return mi
+    return _new_instance(name, parent)
+
+
+def make_palette(base, surface, surface_uv, grime, glass, in_place=False):
+    parents = {"world": surface, "uv": surface_uv, "grime": grime}
     for name, (rgb, rough, metal, emis) in PALETTE.items():
-        if name in TEXTURED:
-            tset, mode, scale, tint, rough_scale, metal_min, normal = TEXTURED[name]
-            mi = _new_instance(name, surface if mode == "world" else surface_uv)
+        if name in GLASS:
+            mi = _instance(name, glass, in_place)
+            mel.set_material_instance_vector_parameter_value(mi, "Color", unreal.LinearColor(rgb[0], rgb[1], rgb[2], 1.0))
+            for p, val in GLASS[name].items():
+                mel.set_material_instance_scalar_parameter_value(mi, p, val)
+        elif name in TEXTURED:
+            tset, mode, scale, tint, rough_scale, metal_min, normal = TEXTURED[name][:7]
+            extra = TEXTURED[name][7] if len(TEXTURED[name]) > 7 else {}
+            mi = _instance(name, parents[mode], in_place)
             tex = art_setup.TEX[tset]
             mel.set_material_instance_texture_parameter_value(mi, "BaseColorMap", tex["D"])
             mel.set_material_instance_texture_parameter_value(mi, "NormalMap", tex["N"])
             mel.set_material_instance_texture_parameter_value(mi, "ARMMap", tex["ARM"])
-            mel.set_material_instance_scalar_parameter_value(mi, "TileSize" if mode == "world" else "Tiling", scale)
+            mel.set_material_instance_scalar_parameter_value(mi, "Tiling" if mode == "uv" else "TileSize", scale)
             mel.set_material_instance_vector_parameter_value(mi, "Tint", unreal.LinearColor(tint[0], tint[1], tint[2], 1.0))
             mel.set_material_instance_scalar_parameter_value(mi, "RoughnessScale", rough_scale)
             mel.set_material_instance_scalar_parameter_value(mi, "MetallicMin", metal_min)
-            if mode == "uv":
+            if mode in ("uv", "grime"):
                 mel.set_material_instance_scalar_parameter_value(mi, "NormalStrength", normal)
+            for p, val in extra.items():
+                mel.set_material_instance_scalar_parameter_value(mi, p, val)
         else:
-            mi = _new_instance(name, base)
+            mi = _instance(name, base, in_place)
             mel.set_material_instance_vector_parameter_value(mi, "Color", unreal.LinearColor(rgb[0], rgb[1], rgb[2], 1.0))
             mel.set_material_instance_scalar_parameter_value(mi, "Roughness", rough)
             mel.set_material_instance_scalar_parameter_value(mi, "Metallic", metal)
@@ -359,7 +414,7 @@ def make_palette(base, surface, surface_uv):
         mel.update_material_instance(mi)
         eal.save_loaded_asset(mi)
         MATS[name] = mi
-    log("Created %d material instances (%d textured)" % (len(MATS), len(TEXTURED)))
+    log("%s %d material instances (%d textured)" % ("Updated" if in_place else "Created", len(MATS), len(TEXTURED)))
 
 
 # ------------------------------------------------------------------------------------------------
@@ -421,8 +476,8 @@ def physics_prop(label, center, size, mat, mesh=None, mass=None):
     return actor
 
 
-def text(label, loc, string, size, color=(190, 120, 255), yaw=180.0, folder="Signs"):
-    actor = spawn(unreal.TextRenderActor, v(*loc), r(yaw=yaw), label, folder)
+def text(label, loc, string, size, color=(20, 20, 20), yaw=180.0, folder="Signs", pitch=0.0):
+    actor = spawn(unreal.TextRenderActor, v(*loc), r(pitch=pitch, yaw=yaw), label, folder)
     tc = actor.text_render
     tc.set_text(string)
     tc.set_world_size(size)
@@ -473,16 +528,30 @@ def new_map(path):
 # ------------------------------------------------------------------------------------------------
 
 LANE_Y = [-1375, -825, -275, 275, 825, 1375]
+PARTITION_Y = [-1100, -550, 0, 550, 1100]
+COLUMN_Y = [-1740, -1100, -550, 0, 550, 1100, 1740]
+FLOOR_Z = 2.0                                                # top of the firing pad
+FIXTURES = [(x, y) for x in (-250, -650) for y in LANE_Y]    # ceiling lights (x, y)
+BAFFLE_X = [850, 2050]                                       # overhead baffles downrange
+TWALL_Y = 2205                                               # T-wall rows along both sides
+
+
+def twall_face(z):
+    """Half thickness of the T-wall stem at height z (it tapers from 16 cm at the footing to 10 cm at the top)."""
+    return 16.0 + (10.0 - 16.0) * (z - 38.0) / (365.0 - 38.0)
+
+
+TWALL_TILT = math.degrees(math.atan(6.0 / 327.0))
 
 
 # Look tuning. Exposure is in EV100 (the project extends the default luminance range); a narrow range stops the
-# camera from brightening the dark shooting house so much that the sunlit range turns white.
+# camera from brightening the shaded firing line so much that the sunlit range turns white.
 EXPOSURE_MIN_EV = 0.8
 EXPOSURE_MAX_EV = 1.8
 EXPOSURE_BIAS = 0.0
-FOG_DENSITY = 0.002
-SKY_LIGHT = 1.6             # lifts the shadowed sides of walls and berms
-INTERIOR_LIGHT_CD = 120.0     # rect lights under the roof panels (candela each)
+FOG_DENSITY = 0.0015
+SKY_LIGHT = 1.3
+FIXTURE_CD = 55.0             # each LED high-bay (candela)
 
 
 def _pp(settings, name, value):
@@ -494,55 +563,138 @@ def _pp(settings, name, value):
         log("post process %s: %s" % (name, exc))
 
 
+def _try(obj, name, value):
+    try:
+        obj.set_editor_property(name, value)
+    except Exception as exc:
+        log("%s.%s: %s" % (obj.get_name(), name, exc))
+
+
+# ------------------------------------------------------------------------------------------------
+# Placement helpers for the Blender meshes
+# ------------------------------------------------------------------------------------------------
+
+def env_mesh(name):
+    mesh = env_setup.MESHES.get(name)
+    if mesh is None:
+        raise RuntimeError("Missing environment mesh %s (run MODE=env or MODE=assets)" % name)
+    return mesh
+
+
+def _apply_mesh_settings(comp, name, mats=None, shadow=True):
+    mesh = env_mesh(name)
+    comp.set_static_mesh(mesh)
+    for slot, pal in (mats or {}).items():
+        idx = mesh.get_material_index(slot)
+        if idx >= 0:
+            comp.set_material(idx, MATS[pal])
+    if env_setup.MANIFEST.get(name, {}).get("collision") == "none":
+        comp.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+    if not shadow:
+        comp.set_cast_shadow(False)
+
+
+def place(label, name, loc, yaw=0.0, pitch=0.0, roll=0.0, scale=(1.0, 1.0, 1.0), folder="Environment", mats=None, shadow=True):
+    actor = spawn(unreal.StaticMeshActor, v(*loc), r(pitch, yaw, roll), label, folder)
+    _apply_mesh_settings(actor.static_mesh_component, name, mats, shadow)
+    if tuple(scale) != (1.0, 1.0, 1.0):
+        actor.set_actor_scale3d(v(*scale))
+    return actor
+
+
+def place_instanced(label, name, transforms, folder="Environment", shadow=True):
+    """Repeated meshes as one actor with an InstancedStaticMeshComponent (one draw per mesh section, one actor).
+    transforms: [(loc, (pitch, yaw, roll))]. Falls back to separate actors if the editor API is unavailable."""
+    try:
+        actor = spawn(unreal.Actor, v(0, 0, 0), r(), label, folder)
+        if actor.root_component:
+            actor.root_component.set_mobility(unreal.ComponentMobility.STATIC)  # the static ISM must attach to a static root
+        sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+        root = sds.k2_gather_subobject_data_for_instance(actor)[0]
+        params = unreal.AddNewSubobjectParams(parent_handle=root, new_class=unreal.InstancedStaticMeshComponent)
+        handle, fail = sds.add_new_subobject(params)
+        lib = unreal.SubobjectDataBlueprintFunctionLibrary
+        data = lib.get_data(handle)
+        comp = lib.get_associated_object(data) if hasattr(lib, "get_associated_object") else lib.get_object(data)
+        if not isinstance(comp, unreal.InstancedStaticMeshComponent):
+            raise RuntimeError("add_new_subobject failed: %s" % fail)
+        comp.set_mobility(unreal.ComponentMobility.STATIC)
+        _apply_mesh_settings(comp, name, None, shadow)
+        for loc, rot in transforms:
+            comp.add_instance(unreal.Transform(v(*loc), r(*rot), v(1, 1, 1)))
+        return actor
+    except Exception as exc:
+        log("instancing %s fell back to separate actors: %s" % (label, exc))
+        try:
+            eas.destroy_actor(actor)
+        except Exception:
+            pass
+        for i, (loc, rot) in enumerate(transforms):
+            place("%s_%d" % (label, i), name, loc, rot[1], rot[0], rot[2], folder=folder, shadow=shadow)
+
+
+def sign(label, loc, yaw, string, size, panel=(1.0, 1.0), face="SignFace", color=(20, 20, 20), stand=False, folder="Signs"):
+    """Aluminium sign (wall-mounted panel, or a free-standing one) with its text. loc = mounting point
+    (wall-mounted) or the ground point (stand); the panel faces along yaw."""
+    mesh = "SM_FR_SignStand" if stand else "SM_FR_SignPanel"
+    place(label, mesh, loc, yaw, scale=(1.0, panel[0], panel[1]), folder=folder, mats={"SignFace": face})
+    c, s_ = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    z = loc[2] + (140.0 * panel[1] if stand else 0.0)
+    text(label + "_Text", (loc[0] + c * 2.7, loc[1] + s_ * 2.7, z), string, size, color, yaw=yaw, folder=folder)
+
+
+# ------------------------------------------------------------------------------------------------
+# Lighting
+# ------------------------------------------------------------------------------------------------
+
 def build_lighting():
-    # From behind the firing line: lights both berms and the target faces evenly.
-    sun = spawn(unreal.DirectionalLight, v(0, 0, 1500), r(pitch=-50, yaw=10), "Sun", "Lighting")
+    # Late-morning sun from behind the firing line and to the left: lights the target faces, rakes across the T-walls
+    # and throws the overhead baffles' shadows downrange.
+    sun = spawn(unreal.DirectionalLight, v(0, 0, 1500), r(pitch=-42, yaw=28), "Sun", "Lighting")
     sc = sun.light_component
     sc.set_mobility(unreal.ComponentMobility.MOVABLE)
     sc.set_intensity(10.0)
-    sc.set_light_color(unreal.LinearColor(1.0, 0.94, 0.85, 1.0))
-    try:
-        sc.set_editor_property("atmosphere_sun_light", True)
-    except Exception:
-        pass
+    sc.set_light_color(unreal.LinearColor(1.0, 0.93, 0.82, 1.0))
+    for name, value in (("atmosphere_sun_light", True), ("dynamic_shadow_distance_movable_light", 15000.0),
+                        ("dynamic_shadow_cascades", 4), ("cascade_distribution_exponent", 2.5), ("contact_shadow_length", 0.03),
+                        ("light_source_angle", 0.6), ("cast_shadows", True)):
+        _try(sc, name, value)
 
     spawn(unreal.SkyAtmosphere, v(0, 0, 0), None, "SkyAtmosphere", "Lighting")
     sky = spawn(unreal.SkyLight, v(0, 0, 600), None, "SkyLight", "Lighting")
     skc = sky.light_component
     skc.set_mobility(unreal.ComponentMobility.MOVABLE)
-    try:
-        skc.set_editor_property("real_time_capture", True)
-    except Exception:
-        pass
+    _try(skc, "real_time_capture", True)
     skc.set_intensity(SKY_LIGHT)
 
     fog = spawn(unreal.ExponentialHeightFog, v(0, 0, -200), None, "HeightFog", "Lighting")
-    try:
-        fog.component.set_editor_property("fog_density", FOG_DENSITY)
-        fog.component.set_editor_property("fog_height_falloff", 0.3)
-        fog.component.set_editor_property("fog_inscattering_luminance", unreal.LinearColor(0.55, 0.6, 0.7, 1.0))
-    except Exception as exc:
-        log("fog: %s" % exc)
+    fc = fog.component
+    _try(fc, "fog_density", FOG_DENSITY)
+    _try(fc, "fog_height_falloff", 0.25)
+    _try(fc, "fog_inscattering_luminance", unreal.LinearColor(0.6, 0.6, 0.6, 1.0))
+    _try(fc, "directional_inscattering_luminance", unreal.LinearColor(0.5, 0.42, 0.3, 1.0))
+    _try(fc, "directional_inscattering_exponent", 8.0)
     try:
         spawn(unreal.VolumetricCloud, v(0, 0, 0), None, "Clouds", "Lighting")
     except Exception:
         pass
 
-    # Ceiling lights in the shooting house (the roof panels were emissive only, leaving the interior dark).
-    for i in range(5):
-        light = spawn(unreal.RectLight, v(-300, -1400 + i * 700, 396), r(pitch=-90), "RoofRectLight%d" % i, "Lighting")
+    # LED high-bays over the booths. The row over the shooters casts shadows (partitions, benches, weapons);
+    # the rear row only fills.
+    for i, (x, y) in enumerate(FIXTURES):
+        light = spawn(unreal.RectLight, v(x, y, 370), r(pitch=-90), "FixtureLight%d" % i, "Lighting")
         lc = light.rect_light_component
         lc.set_mobility(unreal.ComponentMobility.MOVABLE)
-        try:
-            lc.set_editor_property("intensity_units", unreal.LightUnits.CANDELAS)
-        except Exception:
-            pass
-        lc.set_intensity(INTERIOR_LIGHT_CD)
-        lc.set_attenuation_radius(1100.0)
-        lc.set_light_color(unreal.LinearColor(1.0, 0.95, 0.88, 1.0))
-        lc.set_editor_property("source_width", 300.0)
-        lc.set_editor_property("source_height", 60.0)
-        lc.set_editor_property("cast_shadows", False)
+        _try(lc, "intensity_units", unreal.LightUnits.CANDELAS)
+        lc.set_intensity(FIXTURE_CD)
+        lc.set_attenuation_radius(950.0)
+        _try(lc, "use_temperature", True)
+        _try(lc, "temperature", 4800.0)
+        lc.set_editor_property("source_width", 230.0)
+        lc.set_editor_property("source_height", 24.0)
+        lc.set_editor_property("cast_shadows", x > -400)
+        _try(lc, "barn_door_angle", 80.0)
+        _try(lc, "barn_door_length", 12.0)
 
     ppv = spawn(unreal.PostProcessVolume, v(0, 0, 0), None, "PostProcess", "Lighting")
     ppv.set_editor_property("unbound", True)
@@ -552,15 +704,33 @@ def build_lighting():
     _pp(settings, "auto_exposure_max_brightness", EXPOSURE_MAX_EV)
     _pp(settings, "auto_exposure_bias", EXPOSURE_BIAS)
     _pp(settings, "auto_exposure_speed_up", 2.0)
-    _pp(settings, "auto_exposure_speed_down", 2.0)
-    _pp(settings, "vignette_intensity", 0.3)
-    _pp(settings, "bloom_intensity", 0.35)
-    _pp(settings, "color_saturation", unreal.Vector4(0.95, 0.95, 0.95, 1.0))
-    _pp(settings, "color_contrast", unreal.Vector4(1.08, 1.08, 1.08, 1.0))
+    _pp(settings, "auto_exposure_speed_down", 1.5)
+    _pp(settings, "vignette_intensity", 0.28)
+    _pp(settings, "bloom_intensity", 0.22)
+    _pp(settings, "scene_fringe_intensity", 0.0)
+    _pp(settings, "film_grain_intensity", 0.04)
+    # Grade: slightly desaturated military look, cool shadows, warm highlights, gentle contrast.
+    _pp(settings, "color_saturation", unreal.Vector4(0.9, 0.9, 0.9, 1.0))
+    _pp(settings, "color_contrast", unreal.Vector4(1.06, 1.06, 1.06, 1.0))
+    _pp(settings, "color_gain_shadows", unreal.Vector4(0.97, 0.99, 1.03, 1.0))
+    _pp(settings, "color_gain_highlights", unreal.Vector4(1.03, 1.0, 0.96, 1.0))
+    _pp(settings, "ambient_occlusion_intensity", 0.55)
+    _pp(settings, "ambient_occlusion_radius", 120.0)
+    # Lumen: a notch above the default for cleaner indoor bounce and reflections on glass and steel.
+    _pp(settings, "lumen_scene_lighting_quality", 1.5)
+    _pp(settings, "lumen_final_gather_quality", 1.5)
+    _pp(settings, "lumen_reflection_quality", 1.0)
+    _pp(settings, "lumen_scene_detail", 1.5)
     ppv.set_editor_property("settings", settings)
 
 
+# ------------------------------------------------------------------------------------------------
+# Architecture and firing line
+# ------------------------------------------------------------------------------------------------
+
 def build_environment():
+    rng = random.Random(17)
+
     # Ground and berms
     box("Ground", (2000, 0, -50), (14000, 10000, 100), "Sand")
     box("BackBerm", (5300, 0, 350), (600, 5200, 700), "Berm")
@@ -568,55 +738,92 @@ def build_environment():
     for side, y in (("L", -2450), ("R", 2450)):
         box("SideBerm" + side, (2200, y, 225), (6800, 400, 450), "Berm")
 
-    # Shooting house: concrete pad, walls, roof on columns
+    # ---- Shooting house: slab, wall bays, steel frame, deck roof
     box("FiringPad", (-470, 0, 1), (940, 3500, 2), "Concrete")
-    box("BackWall", (-950, 0, 200), (40, 3500, 400), "ConcreteDark")
-    box("SideWallL", (-470, -1770, 200), (940, 40, 400), "ConcreteDark")
-    box("SideWallR", (-470, 1770, 200), (940, 40, 400), "ConcreteDark")
-    box("Roof", (-450, 0, 420), (1020, 3600, 24), "Roof")
-    box("RoofFascia", (60, 0, 385), (16, 3600, 60), "Yellow")
-    for i, y in enumerate([-1740, -1100, -550, 0, 550, 1100, 1740]):
-        box("Column%d" % i, (40, y, 200), (30, 30, 400), "Metal")
-    for i in range(5):
-        box("RoofLight%d" % i, (-300, -1400 + i * 700, 405), (60, 300, 4), "LightPanel", "Lighting")
+    for i in range(10):
+        place("BackWall%d" % i, "SM_FR_WallModule_350", (-932, -1575 + i * 350, 0), folder="Environment/House")
+    for i in range(3):
+        x = -950 + 156.5 + 313 * i
+        place("SideWallL%d" % i, "SM_FR_WallModule_313", (x, -1750, 0), yaw=90, folder="Environment/House")
+        place("SideWallR%d" % i, "SM_FR_WallModule_313", (x, 1750, 0), yaw=-90, folder="Environment/House")
+    place("RoofDeck", "SM_FR_RoofDeck", (-450, 0, 420), folder="Environment/House")
+    place_instanced("Rafters", "SM_FR_Rafter", [((-450, y, 420), (0, 0, 0)) for y in COLUMN_Y], "Environment/House")
+    place_instanced("Columns", "SM_FR_Column", [((40, y, 0), (0, 0, 0)) for y in COLUMN_Y], "Environment/House")
+    place("Fascia", "SM_FR_Fascia", (60, 0, 420), folder="Environment/House")
+    place_instanced("LightFixtures", "SM_FR_LightFixture", [((x, y, 420), (0, 0, 0)) for x, y in FIXTURES], "Lighting")
+    place("RangeBeacon", "SM_FR_RangeBeacon", (52, 0, 420), folder="Environment/House")
 
-    # Firing line: benches per lane, booth dividers, safety line
+    # ---- Booths: benches, partitions with ballistic glass, rubber mats, spent brass
+    place_instanced("Benches", "SM_FR_ShootingBench", [((-60, y, FLOOR_Z), (0, 0, 0)) for y in LANE_Y], "Environment/Booths")
+    place_instanced("RubberMats", "SM_FR_RubberMat", [((-200, y, FLOOR_Z), (0, 0, 0)) for y in LANE_Y], "Environment/Booths")
+    place_instanced("Partitions", "SM_FR_BoothPartition", [((-240, y, FLOOR_Z), (0, 0, 0)) for y in PARTITION_Y], "Environment/Booths")
+    for i, y in enumerate(PARTITION_Y):
+        place("PartitionGlass%d" % i, "SM_FR_BoothGlass", (-240, y, FLOOR_Z), folder="Environment/Booths", shadow=False)
     for i, y in enumerate(LANE_Y):
-        box("BenchBase%d" % (i + 1), (-60, y, 48), (50, 340, 96), "ConcreteDark")
-        box("BenchTop%d" % (i + 1), (-60, y, 100), (70, 380, 6), "Wood")
-    for i, y in enumerate([-1100, -550, 0, 550, 1100]):
-        box("Divider%d" % i, (-240, y, 115), (360, 12, 230), "Plywood")
-        box("DividerCap%d" % i, (-240, y, 232), (364, 16, 6), "Wood")
-    box("SafetyLine", (-110, 0, 2.5), (10, 3500, 1), "Yellow")
-    box("FiringLineStripe", (8, 0, 2.5), (6, 3500, 1), "Yellow")
+        place("Brass%d" % (i + 1), "SM_FR_BrassScatter" if i % 2 == 0 else "SM_FR_BrassScatterSmall",
+              (-205, y + 85, FLOOR_Z + 1.2), yaw=rng.uniform(0, 360), folder="Environment/Booths")
+        place("BenchAmmoCan%d" % (i + 1), "SM_FR_AmmoCan", (-48, y - 105, FLOOR_Z + 100), yaw=90 + rng.uniform(-12, 12),
+              folder="Environment/Booths")
+        if i % 2 == 1:
+            place("BenchAmmoCanB%d" % (i + 1), "SM_FR_AmmoCan", (-48, y - 140, FLOOR_Z + 100), yaw=90 + rng.uniform(-12, 12),
+                  folder="Environment/Booths")
+        place("Earmuffs%d" % (i + 1), "SM_FR_Earmuffs", (-78, y + 40, FLOOR_Z + 100), yaw=rng.uniform(-40, 40),
+              folder="Environment/Booths")
+    # Floor brass that rolled out beyond the mats
+    place("BrassFloorL", "SM_FR_BrassScatterSmall", (-380, -900, FLOOR_Z), yaw=33, folder="Environment/Booths")
+    place("BrassFloorR", "SM_FR_BrassScatterSmall", (-360, 1180, FLOOR_Z), yaw=-71, folder="Environment/Booths")
 
-    # Lane numbers on the roof fascia (face the shooter)
+    # Painted floor markings: red firing line at the bench fronts, yellow ready line behind the booths
+    box("FiringLineStripe", (-16, 0, 2.3), (8, 3500, 0.6), "SafetyRed")
+    box("SafetyLine", (-450, 0, 2.3), (8, 3500, 0.6), "Yellow")
+
+    # Lane numbers and range status on the fascia (white on dark steel, read from the firing line)
     for i, y in enumerate(LANE_Y):
-        text("LaneSign%d" % (i + 1), (70, y, 385), "LANE %d" % (i + 1), 34, (20, 20, 20))
+        text("LaneSign%d" % (i + 1), (55.5, y, 390), "LANE %d" % (i + 1), 26, (225, 225, 220))
+    text("RangeStatus", (55.5, 0, 390), "HOT", 22, (230, 45, 30))
 
-    # Section divider between stationary and moving sections
-    box("SectionBarrier", (2550, 0, 40), (4900, 50, 80), "Concrete")
-    box("SectionBarrierStripe", (2550, 0, 82), (4900, 52, 6), "Yellow")
-
-    # Distance markers (stationary section)
+    # ---- Downrange
+    # Concrete T-walls along both sides, with distance markers stencilled on aluminium plates
+    for side, y in (("L", -TWALL_Y), ("R", TWALL_Y)):
+        place_instanced("TWalls" + side, "SM_FR_TWall", [((x, y, 0), (0, 90, 0)) for x in range(300, 4951, 150)], "Environment/Range")
     for d in range(5, 50, 5):
         x = d * 100
         box("Dist%02d" % d, (x, -870, 0.6), (8, 1700, 1), "Marker", "Markers")
-        text("DistLabel%02d" % d, (x, -1690, 30), "%d m" % d, 40, (240, 240, 230), folder="Markers")
-        text("DistLabelR%02d" % d, (x, 1690, 30), "%d m" % d, 40, (240, 240, 230), folder="Markers")
+        for side, s in (("L", -1), ("R", 1)):
+            y = s * (TWALL_Y - twall_face(220) - 0.1)
+            yaw = -90 if s > 0 else 90
+            place("DistPlate%s%02d" % (side, d), "SM_FR_SignPanel", (x, y, 220), yaw=yaw, pitch=TWALL_TILT,
+                  scale=(1.0, 0.75, 1.0), folder="Markers")
+            text("DistLabel%s%02d" % (side, d), (x, y - s * 2.7, 220), "%d m" % d, 36, (15, 15, 15), yaw=yaw, folder="Markers")
+    # Stray hits on the T-walls around the target areas
+    for i in range(10):
+        s = -1 if i % 2 == 0 else 1
+        x, z = rng.uniform(900, 4700), rng.uniform(70, 230)
+        place("ImpactsTWall%d" % i, "SM_FR_ImpactsConcrete", (x, s * (TWALL_Y - twall_face(z) - 0.05), z),
+              yaw=90 if s < 0 else -90, pitch=TWALL_TILT, scale=(1, rng.uniform(0.6, 1.0), rng.uniform(0.6, 1.0)),
+              folder="Environment/Range", shadow=False)
 
-    # Section signs on the roof
-    text("SignStationary", (75, -825, 455), "STATIONARY TARGETS", 46)
-    text("SignMoving", (75, 825, 455), "MOVING TARGETS", 46)
+    # Section divider: jersey barriers, with gaps where the overhead baffles' centre supports stand
+    barriers = [((x, 0, 0), (0, 90, 0)) for x in range(250, 4951, 300) if min(abs(x - b) for b in BAFFLE_X) > 160]
+    place_instanced("SectionBarrier", "SM_FR_JerseyBarrier", barriers, "Environment/Range")
 
-    # Sandbag walls in front of the far targets (cover the base plates)
+    # Overhead safety baffles (angled so the underside faces the firing line)
+    for i, bx in enumerate(BAFFLE_X):
+        place("Baffle%d" % i, "SM_FR_OverheadBaffle", (bx, 0, 520), pitch=18, folder="Environment/Range")
+        place_instanced("BaffleSupports%d" % i, "SM_FR_BaffleSupport", [((bx, y, 0), (0, 0, 0)) for y in (-1850, 0, 1850)],
+                        "Environment/Range")
+
+    # Timber-faced backstop along the berm
+    place_instanced("Backstop", "SM_FR_BackstopPanel", [((4995, -1650 + i * 300, 0), (0, 180, 0)) for i in range(12)],
+                    "Environment/Range")
+
+    # Floodlight masts (off in daylight)
+    place_instanced("Floodlights", "SM_FR_FloodlightPole", [((x, y, 0), (0, 0, 0)) for x in (150, 2700) for y in (-2050, 2050)],
+                    "Environment/Range")
+
+    # Sandbag positions in front of the far targets
     for i, y in enumerate(LANE_Y[:3]):
-        box("Sandbags%d" % i, (4380, y, 25), (60, 200, 50), "Sandbag")
-
-    # Floodlight poles at the berm
-    for side, y in (("L", -2100), ("R", 2100)):
-        box("Pole" + side, (4800, y, 450), (25, 25, 900), "Metal")
-        box("Lamp" + side, (4780, y, 900), (40, 120, 40), "LightPanel", "Lighting")
+        place("Sandbags%d" % i, "SM_FR_Sandbags", (4380, y, 0), yaw=rng.uniform(-4, 4), folder="Environment/Range")
 
 
 def art_mesh(model, name=None):
@@ -672,6 +879,33 @@ def build_props():
     for i, (x, y, yaw) in enumerate([(1290, -200, 15.0), (1930, -1420, -40.0)]):
         model_prop("Jerrycan%d" % i, can_mesh, (x, y, 0.5), 1.0, yaw=yaw, mass=5)
 
+    # ---- Preparation and maintenance area at the back of the shooting house
+    wall_x = -929.0
+    place("Workbench", "SM_FR_Workbench", (wall_x, 950, FLOOR_Z), folder="Props/Prep")
+    place("WeaponLocker0", "SM_FR_WeaponLocker", (wall_x, 1160, FLOOR_Z), folder="Props/Prep")
+    place("WeaponLocker1", "SM_FR_WeaponLocker", (wall_x, 1265, FLOOR_Z), yaw=0.0, folder="Props/Prep")
+    place("WorkbenchAmmoCan", "SM_FR_AmmoCan", (-880, 910, FLOOR_Z + 20), yaw=90, folder="Props/Prep")
+    for i, (y, z, yaw) in enumerate([(-600, 0, 90), (-600, 19.3, 93), (-600, 38.6, 86), (-640, 0, 91), (-640, 19.3, 89), (600, 0, 90),
+                                     (600, 19.3, 95), (640, 0, 88)]):
+        place("AmmoStack%d" % i, "SM_FR_AmmoCan", (-905, y, FLOOR_Z + z), yaw=yaw, folder="Props/Prep")
+    for i, (y, pitch) in enumerate([(-1060, 9.0), (-990, 12.0)]):
+        place("SpareTarget%d" % i, "SM_FR_TargetStand", (-900 + i * 6, y, FLOOR_Z), pitch=pitch, folder="Props/Prep")
+    place("Extinguisher0", "SM_FR_FireExtinguisher", (-900, -1736, FLOOR_Z), yaw=90, folder="Props/Safety")
+    place("Extinguisher1", "SM_FR_FireExtinguisher", (-40, 1736, FLOOR_Z), yaw=-90, folder="Props/Safety")
+    sign("ExtinguisherSign0", (-900, -1747, 110), 90, "FIRE<br>EXTINGUISHER", 6, (0.35, 0.4), "SignRed", (235, 235, 230))
+    sign("ExtinguisherSign1", (-40, 1747, 110), -90, "FIRE<br>EXTINGUISHER", 6, (0.35, 0.4), "SignRed", (235, 235, 230))
+    place("FirstAid", "SM_FR_FirstAidCabinet", (-560, -1747, 120), yaw=90, folder="Props/Safety")
+
+    # Range rules and warnings
+    sign("RangeRules", (wall_x, -1250, 205), 0,
+         "RANGE RULES<br>1. TREAT EVERY WEAPON AS LOADED<br>2. MUZZLE DOWNRANGE AT ALL TIMES<br>"
+         "3. FINGER OFF THE TRIGGER UNTIL ON TARGET<br>4. EYE AND EAR PROTECTION REQUIRED<br>5. CEASE FIRE ON COMMAND",
+         8, (2.1, 2.4))
+    sign("WarnLiveFire", (-480, -1747, 255), 90, "WARNING<br>LIVE FIRE AREA", 11, (1.3, 1.0), "SignRed", (240, 240, 235))
+    sign("WarnProtection", (-480, 1747, 255), -90, "EYE AND EAR<br>PROTECTION REQUIRED", 10, (1.5, 1.0), "SignYellow")
+    sign("SignStationary", (230, -120, 0), 180, "STATIONARY<br>TARGETS", 15, stand=True)
+    sign("SignMoving", (230, 120, 0), 180, "MOVING<br>TARGETS", 15, stand=True)
+
 
 def setp(actor, name, value):
     """Sets a Blueprint variable on a placed actor (Python may expose it under its exact or snake_case name)."""
@@ -683,24 +917,26 @@ def setp(actor, name, value):
 
 
 PINGPONG, RANDOM, EVASIVE = 0, 1, 2
+STATIONARY_TARGETS = [(0, 1000), (0, 2500), (1, 1500), (1, 3500), (2, 2000), (2, 4500)]   # (lane, x)
+MOVING_RAILS = [(1500, PINGPONG, 220.0), (2600, EVASIVE, 280.0), (3700, PINGPONG, 380.0)]  # (x, pattern, speed)
 
 
 def build_targets():
     target_cls = fr_class("BP_FRTarget")
 
-    # Stationary section: two targets per lane at different distances
-    stationary = [(0, 1000), (0, 2500), (1, 1500), (1, 3500), (2, 2000), (2, 4500)]
-    for i, (lane, x) in enumerate(stationary):
+    # Stationary section: two targets per lane at different distances, each behind an armoured lifter cover
+    for i, (lane, x) in enumerate(STATIONARY_TARGETS):
         spawn(target_cls, v(x, LANE_Y[lane], 0), r(), "Target_Static_%d" % (i + 1), "Targets/Stationary")
+        place("TargetArmor_%d" % (i + 1), "SM_FR_SITArmor", (x - 110, LANE_Y[lane], 0), folder="Targets/Stationary")
 
-    # Moving section: rails with AI-possessed targets
-    rails = [(1500, PINGPONG, 220.0), (2600, EVASIVE, 280.0), (3700, PINGPONG, 380.0)]
-    for i, (x, pattern, speed) in enumerate(rails):
+    # Moving section: tracks with AI-possessed targets, end stops and a drive unit (decorative, no collision on the
+    # track so it can't snag the target pawn)
+    for i, (x, pattern, speed) in enumerate(MOVING_RAILS):
         y = 875
-        box("RailA%d" % i, (x - 30, y, 3), (8, 1500, 6), "Metal", "Targets/Rails")
-        box("RailB%d" % i, (x + 30, y, 3), (8, 1500, 6), "Metal", "Targets/Rails")
-        box("RailBumperL%d" % i, (x, y - 760, 15), (90, 20, 30), "Yellow", "Targets/Rails")
-        box("RailBumperR%d" % i, (x, y + 760, 15), (90, 20, 30), "Yellow", "Targets/Rails")
+        place("RailTrack%d" % i, "SM_FR_RailTrack", (x, y, 0), folder="Targets/Rails")
+        place("RailStopL%d" % i, "SM_FR_RailStop", (x, y - 760, 0), yaw=90, folder="Targets/Rails")
+        place("RailStopR%d" % i, "SM_FR_RailStop", (x, y + 760, 0), yaw=-90, folder="Targets/Rails")
+        place("TargetMotor%d" % i, "SM_FR_TargetMotor", (x, y + 840, 0), folder="Targets/Rails")
         t = spawn(target_cls, v(x, y, 12), r(), "Target_Moving_%d" % (i + 1), "Targets/Moving")
         setp(t, "bMoving", True)
         setp(t, "Pattern", pattern)
@@ -716,22 +952,27 @@ def build_targets():
     setp(t, "Pattern", RANDOM)
     setp(t, "Speed", 260.0)
     setp(t, "RandomExtent", v(250, 550, 0))
-    text("SignAIPit", (4300, 875, 120), "RANDOM AI ZONE", 36, folder="Signs")
+    sign("SignAIPit", (4280, 1590, 0), 180, "RANDOM<br>AI ZONE", 16, stand=True, face="SignYellow")
 
 
 def build_pickups():
     ammo_cls = fr_class("BP_FRAmmoCrate")
     rack_cls = fr_class("BP_FRWeaponRack")
+    wall_x = -929.0
     for i, (x, y) in enumerate([(-820, -1450), (-820, 1450), (-560, 0)]):
         spawn(ammo_cls, v(x, y, 0), r(yaw=90), "AmmoCrate_%d" % (i + 1), "Pickups")
-        text("AmmoSign%d" % (i + 1), (x, y, 130), "AMMO", 30, (120, 255, 120), yaw=0, folder="Pickups")
+        if x < -800:
+            sign("AmmoSign%d" % (i + 1), (wall_x, y, 175), 0, "AMMUNITION", 9, (0.7, 0.45), "SignYellow", folder="Pickups")
+        else:
+            sign("AmmoSign%d" % (i + 1), (-640, y, 0), 0, "AMMUNITION<br>PRESS E", 11, (1.0, 0.8), "SignYellow", stand=True,
+                 folder="Pickups")
 
     racks = [(-860, -800, 1, "RIFLE"), (-860, -400, 2, "SHOTGUN"), (-860, 400, 3, "SNIPER")]
     for x, y, wtype, name in racks:
         rack = spawn(rack_cls, v(x, y, 0), r(yaw=90), "WeaponRack_" + name, "Pickups")
         setp(rack, "WeaponType", wtype)
-        text("RackSign" + name, (x + 20, y, 160), name, 28, (210, 160, 255), yaw=0, folder="Pickups")
-    text("ArmorySign", (-925, 0, 320), "ARMORY  -  PRESS E TO TAKE A WEAPON", 34, (190, 120, 255), yaw=0, folder="Pickups")
+        sign("RackSign" + name, (wall_x, y, 170), 0, name, 10, (0.6, 0.4), folder="Pickups")
+    sign("ArmorySign", (wall_x, 0, 318), 0, "ARMORY  -  PRESS E TO TAKE A WEAPON", 22, (4.8, 0.75), "SignFace", folder="Pickups")
 
 
 def build_range_map():
@@ -769,7 +1010,9 @@ def load_palette():
 
 
 def main():
-    """MODE=assets: sounds + materials (before build_blueprints.py). MODE=maps: both maps (after it)."""
+    """MODE=assets: sounds + materials + environment meshes (before build_blueprints.py). MODE=maps: both maps (after it).
+    MODE=env: environment upgrade on an existing project: updates the palette instances in place, (re)builds the
+    environment materials and meshes and rebuilds both maps. It never touches the Blueprints."""
     global CUBE, CYL
     CUBE = unreal.load_asset("/Engine/BasicShapes/Cube.Cube")
     CYL = unreal.load_asset("/Engine/BasicShapes/Cylinder.Cylinder")
@@ -782,12 +1025,20 @@ def main():
         import_sounds(make_sounds(wav_dir))
         surface, surface_uv = art_setup.import_all()
         base = make_base_material()
-        make_palette(base, surface, surface_uv)
+        make_palette(base, surface, surface_uv, env_setup.make_grime_material(), env_setup.make_glass_material())
+        env_setup.import_meshes(MATS)
+    elif mode == "env":
+        surface, surface_uv = art_setup.load_textures()
+        base = unreal.load_asset(MAT_DIR + "/M_FR_Base")
+        make_palette(base, surface, surface_uv, env_setup.make_grime_material(), env_setup.make_glass_material(), in_place=True)
+        env_setup.import_meshes(MATS)
+        art_setup.load_meshes()
     else:
         load_palette()
         art_setup.load_meshes()
+        env_setup.load_meshes()
 
-    if mode in ("maps", "all"):
+    if mode in ("maps", "all", "env"):
         build_range_map()
         build_menu_map()
     eal.save_directory(ROOT)
